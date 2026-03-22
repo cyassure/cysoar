@@ -1,8 +1,20 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# CyCentra Node-RED v3
-# Uses a build-time patch script to find and replace ALL logo references
+# CySOAR — CyCentra Custom Node-RED
+# ghcr.io/cycentra/cysoar
 # ─────────────────────────────────────────────────────────────────────────────
 FROM nodered/node-red:4.0.9
+
+ARG BUILD_DATE
+ARG BUILD_VERSION
+ARG BUILD_REF
+
+LABEL org.opencontainers.image.title="CySOAR"
+LABEL org.opencontainers.image.description="CyCentra custom Node-RED SOAR platform"
+LABEL org.opencontainers.image.vendor="CyCentra"
+LABEL org.opencontainers.image.version="${BUILD_VERSION}"
+LABEL org.opencontainers.image.created="${BUILD_DATE}"
+LABEL org.opencontainers.image.revision="${BUILD_REF}"
+LABEL org.opencontainers.image.source="https://github.com/cycentra/CySOAR"
 
 USER root
 
@@ -11,17 +23,17 @@ RUN npm install --prefix /usr/src/node-red \
     @node-red-contrib-themes/theme-collection \
     && npm cache clean --force
 
-# ── Stage logo files for patching ─────────────────────────────────────────────
+# ── Stage brand assets for patching ──────────────────────────────────────────
 RUN mkdir -p /patches
 COPY custom-theme/logo.png        /patches/logo.png
 COPY custom-theme/logo-login.png  /patches/logo-login.png
 COPY custom-theme/favicon.png     /patches/favicon.png
 
-# ── Run patch script ──────────────────────────────────────────────────────────
-COPY patches/patch.sh /patches/patch.sh
+# ── Patch editor source files ─────────────────────────────────────────────────
+COPY docker/patch.sh /patches/patch.sh
 RUN chmod +x /patches/patch.sh && /patches/patch.sh
 
-# ── Copy settings, flows, theme assets ───────────────────────────────────────
+# ── Bake in config, flows and theme assets ────────────────────────────────────
 COPY data/settings.js     /data/settings.js
 COPY data/flows.json      /data/flows.json
 COPY data/flows_cred.json /data/flows_cred.json

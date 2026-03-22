@@ -1,10 +1,11 @@
+# Local dev / test only — not used in production
 services:
-  node-red:
+  cysoar:
     build:
       context: .
-      dockerfile: Dockerfile
-    image: cycentra/node-red:latest
-    container_name: cycentra-node-red
+      dockerfile: docker/Dockerfile
+    image: ghcr.io/cycentra/cysoar:latest
+    container_name: cysoar
     restart: unless-stopped
     ports:
       - "1880:1880"
