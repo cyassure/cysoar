@@ -1,0 +1,116 @@
+/*
+ * CyCentra — Node-RED full whitelabel via CSS
+ * No theme package dependency — pure CSS overrides
+ */
+
+/* ── Brand tokens ──────────────────────────────────────────────────────────── */
+:root {
+  --brand-primary:    #2563eb;
+  --brand-secondary:  #1e40af;
+  --brand-accent:     #3b82f6;
+  --brand-text:       #f8fafc;
+  --brand-bg:         #1a1a2e;
+  --brand-surface:    #16213e;
+  --brand-border:     #0f3460;
+}
+
+/* ── Overall background ────────────────────────────────────────────────────── */
+body, #red-ui-editor {
+  background-color: var(--brand-bg) !important;
+  color: var(--brand-text) !important;
+}
+
+/* ── Header bar ────────────────────────────────────────────────────────────── */
+#red-ui-header {
+  background-color: var(--brand-secondary) !important;
+  border-bottom: 1px solid var(--brand-border) !important;
+}
+
+/* Hide Node-RED wordmark — show only our header.image logo */
+#red-ui-header .red-ui-header-toolbar-top a.red-ui-header-logo span {
+  display: none !important;
+}
+
+/* ── Deploy button — restore full dropdown ─────────────────────────────────── */
+#red-ui-header-button-deploy {
+  background-color: var(--brand-primary) !important;
+  border-color: var(--brand-primary) !important;
+  color: #fff !important;
+}
+#red-ui-header-button-deploy:hover {
+  background-color: var(--brand-accent) !important;
+}
+/* Make sure the dropdown arrow is visible */
+#red-ui-header-button-deploy-options {
+  display: inline-block !important;
+  background-color: var(--brand-primary) !important;
+  border-left: 1px solid rgba(255,255,255,0.3) !important;
+  color: #fff !important;
+}
+#red-ui-header-button-deploy-options:hover {
+  background-color: var(--brand-accent) !important;
+}
+
+/* ── Sidebar ───────────────────────────────────────────────────────────────── */
+#red-ui-sidebar {
+  background-color: var(--brand-surface) !important;
+  border-left: 1px solid var(--brand-border) !important;
+}
+.red-ui-sidebar-header {
+  background-color: var(--brand-secondary) !important;
+  color: var(--brand-text) !important;
+}
+
+/* ── Left panel / palette ──────────────────────────────────────────────────── */
+#red-ui-palette {
+  background-color: var(--brand-surface) !important;
+  border-right: 1px solid var(--brand-border) !important;
+}
+.red-ui-palette-header {
+  background-color: var(--brand-secondary) !important;
+  color: var(--brand-text) !important;
+}
+
+/* ── Active tab ────────────────────────────────────────────────────────────── */
+.red-ui-tabs li.active a {
+  border-top: 3px solid var(--brand-primary) !important;
+}
+
+/* ── Login page ────────────────────────────────────────────────────────────── */
+.red-ui-login {
+  background-color: var(--brand-bg) !important;
+}
+.red-ui-login-logo img {
+  max-height: 120px !important;
+  width: auto !important;
+}
+.red-ui-login .btn-primary {
+  background-color: var(--brand-primary) !important;
+  border-color: var(--brand-primary) !important;
+}
+.red-ui-login .btn-primary:hover {
+  background-color: var(--brand-accent) !important;
+}
+
+/* ── CyCentra360 Home Link in sidebar ──────────────────────────────────────── */
+#cycentra-home-link {
+  border-bottom: 1px solid var(--brand-border);
+}
+#cycentra-home-anchor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  color: var(--brand-text) !important;
+  background-color: var(--brand-secondary);
+  text-decoration: none !important;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 0.15s;
+}
+#cycentra-home-anchor:hover {
+  background-color: var(--brand-primary) !important;
+}
+.cycentra-home-icon {
+  font-size: 15px;
+}

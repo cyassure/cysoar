@@ -1,0 +1,76 @@
+[
+  {
+    "id": "tab-starter",
+    "type": "tab",
+    "label": "CyCentra Flows",
+    "disabled": false,
+    "info": "CyCentra starter flows."
+  },
+  {
+    "id": "http-in-hello",
+    "type": "http in",
+    "z": "tab-starter",
+    "name": "GET /api/hello",
+    "url": "/api/hello",
+    "method": "get",
+    "x": 160,
+    "y": 120,
+    "wires": [["fn-hello"]]
+  },
+  {
+    "id": "fn-hello",
+    "type": "function",
+    "z": "tab-starter",
+    "name": "Build response",
+    "func": "msg.payload = {\n  message: 'Hello from CyCentra!',\n  timestamp: new Date().toISOString()\n};\nreturn msg;",
+    "outputs": 1,
+    "x": 360,
+    "y": 120,
+    "wires": [["http-out-hello"]]
+  },
+  {
+    "id": "http-out-hello",
+    "type": "http response",
+    "z": "tab-starter",
+    "headers": { "content-type": "application/json" },
+    "x": 540,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "inject-heartbeat",
+    "type": "inject",
+    "z": "tab-starter",
+    "name": "Every 60s",
+    "repeat": "60",
+    "once": true,
+    "onceDelay": "1",
+    "payload": "",
+    "payloadType": "date",
+    "x": 160,
+    "y": 240,
+    "wires": [["fn-heartbeat"]]
+  },
+  {
+    "id": "fn-heartbeat",
+    "type": "function",
+    "z": "tab-starter",
+    "name": "Format",
+    "func": "msg.payload = { status: 'ok', ts: new Date(msg.payload).toISOString() };\nreturn msg;",
+    "outputs": 1,
+    "x": 340,
+    "y": 240,
+    "wires": [["debug-heartbeat"]]
+  },
+  {
+    "id": "debug-heartbeat",
+    "type": "debug",
+    "z": "tab-starter",
+    "name": "Heartbeat",
+    "active": true,
+    "complete": "payload",
+    "x": 520,
+    "y": 240,
+    "wires": []
+  }
+]
