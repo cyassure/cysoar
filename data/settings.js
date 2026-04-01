@@ -7,11 +7,14 @@ module.exports = {
   uiPort: 1880,
 
   // ── Auth ───────────────────────────────────────────────────────────────────
+  // Use bcryptjs to generate a password hash for the admin user:
+  // node -e "console.log(require('bcryptjs').hashSync('yournewpassword', 8))"
+
   adminAuth: {
     type: 'credentials',
     users: [{
-      username:    'admin',
-      password:    '$2b$08$CuU98CKlSpbEa5wZGXQgne7aHOkztseZ28VdsDAyB080wMJT5voOa',
+      username:    'admin@cycentra.com', // default admin user
+      password:    '$2b$08$CuU98CKlSpbEa5wZGXQgne7aHOkztseZ28VdsDAyB080wMJT5voOa', // hash for default password 'cycentra2024'
       permissions: '*',
     }],
   },
