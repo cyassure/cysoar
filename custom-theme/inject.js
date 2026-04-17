@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  const HOME_URL   = 'https://cy360.cycentra.com';
+  const HOME_URL   = 'https://cysoc.cycentra.com';
   const HOME_LABEL = '← CyCentra360 Home';
 
   function addHomeLink() {

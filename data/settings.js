@@ -18,6 +18,9 @@ module.exports = {
 
   uiPort: 1880,
 
+  // Serve admin UI under /cysoar/ so nginx sub-path proxy works correctly
+  httpAdminRoot: '/cysoar',
+
   // ── SSO Auth via CyCentra OIDC ─────────────────────────────────────────────
   adminAuth: {
     type: 'strategy',
@@ -35,12 +38,14 @@ module.exports = {
         clientSecret:     OIDC_CLIENT_SECRET,
         callbackURL:      OIDC_REDIRECT_URI,
         scope:            ['email', 'profile'],
-        verify: function(iss, sub, profile, done) {
+        // passport-openidconnect v0.1.x dispatches arity-4 as (iss, profile, context, done)
+        verify: function(iss, profile, context, done) {
           const email =
             (profile && profile.emails && profile.emails[0] && profile.emails[0].value) ||
             (profile && profile._json && profile._json.email) ||
-            sub;
-          return done(null, { username: email, permissions: '*' });
+            (profile && profile.id) ||
+            profile;
+          return done(null, { username: String(email), permissions: '*' });
         },
       },
     },
