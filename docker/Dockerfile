@@ -18,9 +18,11 @@ LABEL org.opencontainers.image.source="https://github.com/cycentra/CySOAR"
 
 USER root
 
-# ── Install theme ─────────────────────────────────────────────────────────────
+# ── Install theme + OIDC packages ────────────────────────────────────────────
 RUN npm install --prefix /usr/src/node-red \
     @node-red-contrib-themes/theme-collection \
+    passport \
+    passport-openidconnect \
     && npm cache clean --force
 
 # ── Stage brand assets for patching ──────────────────────────────────────────

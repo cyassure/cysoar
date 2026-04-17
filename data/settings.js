@@ -1,26 +1,56 @@
 /**
- * CyCentra Node-RED Settings
- * Password: cycentra2024
+ * CyCentra Node-RED Settings — OIDC SSO Auth
+ * Managed by CyCentra. Do not edit manually.
  */
+'use strict';
+
+// Allow self-signed / staging TLS certs for internal OIDC calls
+process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
+
+const OpenIDConnectStrategy = require('/usr/src/node-red/node_modules/passport-openidconnect');
+
+const OIDC_ISSUER        = process.env.OIDC_ISSUER        || '';
+const OIDC_CLIENT_ID     = process.env.OIDC_CLIENT_ID     || '';
+const OIDC_CLIENT_SECRET = process.env.OIDC_CLIENT_SECRET || '';
+const OIDC_REDIRECT_URI  = process.env.OIDC_REDIRECT_URI  || '';
+
 module.exports = {
 
   uiPort: 1880,
 
-  // ── Auth ───────────────────────────────────────────────────────────────────
-  // Use bcryptjs to generate a password hash for the admin user:
-  // node -e "console.log(require('bcryptjs').hashSync('yournewpassword', 8))"
-
+  // ── SSO Auth via CyCentra OIDC ─────────────────────────────────────────────
   adminAuth: {
-    type: 'credentials',
-    users: [{
-      username:    'admin@cycentra.com', // default admin user
-      password:    '$2b$08$CuU98CKlSpbEa5wZGXQgne7aHOkztseZ28VdsDAyB080wMJT5voOa', // hash for default password 'cycentra2024'
-      permissions: '*',
-    }],
+    type: 'strategy',
+    strategy: {
+      name:     'openidconnect',
+      label:    'Sign in with CyCentra SSO',
+      icon:     'fa-lock',
+      strategy: OpenIDConnectStrategy,
+      options: {
+        issuer:           OIDC_ISSUER,
+        authorizationURL: OIDC_ISSUER + '/authorize',
+        tokenURL:         OIDC_ISSUER + '/token',
+        userInfoURL:      OIDC_ISSUER + '/userinfo',
+        clientID:         OIDC_CLIENT_ID,
+        clientSecret:     OIDC_CLIENT_SECRET,
+        callbackURL:      OIDC_REDIRECT_URI,
+        scope:            ['email', 'profile'],
+        verify: function(iss, sub, profile, done) {
+          const email =
+            (profile && profile.emails && profile.emails[0] && profile.emails[0].value) ||
+            (profile && profile._json && profile._json.email) ||
+            sub;
+          return done(null, { username: email, permissions: '*' });
+        },
+      },
+    },
+    users: function(username) {
+      return Promise.resolve({ username: username, permissions: '*' });
+    },
   },
 
   flowFile:         '/data/flows.json',
-  credentialSecret: 'cycentra-secret-change-me',
+  credentialSecret: process.env.SESSION_SECRET || 'cycentra-secret-change-me',
 
   // ── Static assets served at / ──────────────────────────────────────────────
   httpStatic: '/data/custom-theme',
