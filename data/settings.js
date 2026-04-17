@@ -25,9 +25,10 @@ module.exports = {
   adminAuth: {
     type: 'strategy',
     strategy: {
-      name:     'openidconnect',
-      label:    'Sign in with CyCentra SSO',
-      icon:     'fa-lock',
+      name:       'openidconnect',
+      label:      'Sign in with CyCentra SSO',
+      icon:       'fa-lock',
+      autoLogin:  true,
       strategy: OpenIDConnectStrategy,
       options: {
         issuer:           OIDC_ISSUER,
