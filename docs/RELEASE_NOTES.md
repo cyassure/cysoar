@@ -1,0 +1,38 @@
+## v1.0.11 -- 2026-04-24
+
+### Improvements
+
+  - Stability and performance improvements.
+
+---
+
+## v1.0.11 -- 2026-04-24
+
+### New Features
+
+  - **cysoar-setup.sh** — Single-file install, update, and upgrade wizard.
+    Installs Docker, copies compose and custom-theme assets to `/opt/cysoar`,
+    pulls the CySOAR image from GHCR, and starts the container.
+    Place alongside `docker-compose.yml` on the server and run:
+    - Fresh install : `sudo bash cysoar-setup.sh`
+    - Pull latest   : `sudo bash cysoar-setup.sh --update`
+    - Pin a version : `sudo bash cysoar-setup.sh --upgrade v1.1.0`
+
+---
+
+## v1.0.10 -- 2026-04-24
+
+### Improvements
+
+  - Stability and performance improvements.
+
+---
+
+## v1.0.9 -- 2026-04-24
+
+### Improvements
+
+  - Stability and performance improvements.
+
+---
+
