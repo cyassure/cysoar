@@ -6,3 +6,5 @@ node_modules/
 build.log
 # Ignore push script
 git-push.sh
+ # Ignore docs folder
+ docs/
