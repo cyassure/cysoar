@@ -9,23 +9,24 @@ CyCentra custom Node-RED SOAR platform.
 docker pull ghcr.io/cycentra/cysoar:latest
 docker run -d -p 1880:1880 ghcr.io/cycentra/cysoar:latest
 ```
-Open http://localhost:1880 — login: `admin` / `cycentra2024`
+Open http://localhost:1880
+
+> **Note:** In production, CySOAR runs behind nginx + oauth2-proxy. There is no `adminAuth` configured in Node-RED itself — authentication is enforced at the proxy layer. The local dev container has no login prompt.
 
 ## Publish a new version
 
-### Option A — Manual from Mac
+### Option A — Tag and let CI build (standard)
 ```bash
-export GITHUB_TOKEN=ghp_xxxxxxxxxxxx
-export GITHUB_USER=your-github-username
-./build-and-push.sh v0.2
+./git-push.sh       # bumps patch, commits RELEASE_NOTES, tags, pushes
+./git-push.sh minor # bumps minor version
 ```
+GitHub Actions builds multi-arch (amd64 + arm64) and pushes to GHCR automatically.
 
-### Option B — GitHub Actions (automated)
+### Option B — GitHub Actions tag only
 ```bash
 git tag v0.2
 git push origin v0.2
 ```
-The workflow builds multi-arch (amd64 + arm64) and pushes to GHCR automatically.
 
 ## Project layout
 ```
@@ -45,15 +46,7 @@ CySOAR/
 │   └── favicon.png      ← browser tab icon   (32×32px square)
 ├── .github/workflows/
 │   └── publish.yml      ← auto-publish on git tag
-├── build-and-push.sh    ← manual publish script
+├── cysoar-setup.sh      ← production install/update/upgrade wizard
+├── git-push.sh          ← release automation (gitignored)
 └── docker-compose.yml   ← local testing only
-```
-
-## Change admin password
-```bash
-# Generate new hash
-docker run --rm ghcr.io/cycentra/cysoar:latest \
-  node -e "console.log(require('bcryptjs').hashSync('newpassword', 8))"
-# Paste hash into data/settings.js → adminAuth.users[0].password
-# Rebuild and push
 ```

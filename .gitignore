@@ -4,7 +4,15 @@
 !.env.example
 node_modules/
 build.log
+
+# Generated / temporary output
+*.log
+coverage/
+*.sqlite
+*.db
+
 # Ignore push script
 git-push.sh
- # Ignore docs folder
- docs/
+
+# Ignore docs folder
+docs/

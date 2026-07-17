@@ -1,3 +1,11 @@
+## v1.0.24 -- 2026-07-17
+
+### Improvements
+
+  - Stability and performance improvements.
+
+---
+
 ## v1.0.23 -- 2026-06-11
 
 ### Improvements

@@ -6,7 +6,7 @@ CySOAR is the **Security Orchestration, Automation & Response** component of the
 
 In production it sits behind **nginx + oauth2-proxy (cy-proxy)** — authentication is enforced at the proxy layer; Node-RED itself runs with no `adminAuth`. The Docker image is published to `ghcr.io/cycentra/cysoar` via GitHub Actions.
 
-**Role in the broader suite:** CySOAR is one of several CyCentra tools (alongside CyMind, CyIRIS, CyCentra, CyAdmin). It is accessed through the CyCentra360 portal at `cysoc.<domain>`.
+**Role in the broader suite:** CySOAR is one of several CyCentra tools (alongside CyMind, CyCentra, CyAdmin). It is accessed through the CyCentra360 portal at `cysoc.<domain>`.
 
 ---
 
