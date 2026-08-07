@@ -4,7 +4,7 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile
-    image: ghcr.io/cycentra/cysoar:latest
+    image: ghcr.io/cyassure/cysoar:latest
     container_name: cysoar
     restart: unless-stopped
     ports:

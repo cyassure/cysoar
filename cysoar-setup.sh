@@ -50,7 +50,7 @@ done
 # ── Constants ─────────────────────────────────────────────────────────────────
 _SCRIPT_VERSION="v1.0.0"
 DEPLOY_DIR="/opt/cysoar"
-GH_ORG="cycentra"
+GH_ORG="cyassure"
 IMAGE_BASE="ghcr.io/${GH_ORG}/cysoar"
 COMPOSE_FILE="${DEPLOY_DIR}/docker-compose.yml"
 _SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
@@ -111,14 +111,14 @@ _GH_TOKEN="${GHCR_PAT:-${GH_TOKEN:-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}}"
 _DOWNLOADED=false
 
 if command -v gh &>/dev/null && gh auth status &>/dev/null 2>&1; then
-    gh release download --repo "cycentra/cysoar" \
+    gh release download --repo "cyassure/cysoar" \
         --pattern "cysoar-setup.sh" \
         --output "$_LATEST" --clobber 2>/dev/null && _DOWNLOADED=true || true
 elif command -v curl &>/dev/null; then
     _CURL_AUTH=()
     [[ -n "$_GH_TOKEN" ]] && _CURL_AUTH=(-H "Authorization: token $_GH_TOKEN")
     curl -sfL "${_CURL_AUTH[@]}" \
-        "https://github.com/cycentra/cysoar/releases/latest/download/cysoar-setup.sh" \
+        "https://github.com/cyassure/cysoar/releases/latest/download/cysoar-setup.sh" \
         -o "$_LATEST" 2>/dev/null && _DOWNLOADED=true || true
 fi
 

@@ -1,6 +1,6 @@
 # ─────────────────────────────────────────────────────────────────────────────
 # CySOAR — CyCentra Custom Node-RED
-# ghcr.io/cycentra/cysoar
+# ghcr.io/cyassure/cysoar
 # ─────────────────────────────────────────────────────────────────────────────
 FROM nodered/node-red:4.0.9
 
@@ -14,7 +14,7 @@ LABEL org.opencontainers.image.vendor="CyCentra"
 LABEL org.opencontainers.image.version="${BUILD_VERSION}"
 LABEL org.opencontainers.image.created="${BUILD_DATE}"
 LABEL org.opencontainers.image.revision="${BUILD_REF}"
-LABEL org.opencontainers.image.source="https://github.com/cycentra/CySOAR"
+LABEL org.opencontainers.image.source="https://github.com/cyassure/CySOAR"
 
 USER root
 

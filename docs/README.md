@@ -2,12 +2,12 @@
 
 CyCentra custom Node-RED SOAR platform.
 
-**Registry:** `ghcr.io/cycentra/cysoar`
+**Registry:** `ghcr.io/cyassure/cysoar`
 
 ## Quick start
 ```bash
-docker pull ghcr.io/cycentra/cysoar:latest
-docker run -d -p 1880:1880 ghcr.io/cycentra/cysoar:latest
+docker pull ghcr.io/cyassure/cysoar:latest
+docker run -d -p 1880:1880 ghcr.io/cyassure/cysoar:latest
 ```
 Open http://localhost:1880
 

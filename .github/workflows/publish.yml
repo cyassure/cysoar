@@ -16,7 +16,7 @@ on:
         default: 'v0.1'
 
 env:
-  IMAGE: ghcr.io/cycentra/cysoar
+  IMAGE: ghcr.io/cyassure/cysoar
 
 jobs:
   build-and-push:
