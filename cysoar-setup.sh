@@ -238,8 +238,8 @@ fi
 if crontab -l 2>/dev/null | grep -q "docker-maintenance.sh"; then
     success "Docker maintenance cron already scheduled — skipping"
 else
-    mkdir -p /var/log/cycentra
-    (crontab -l 2>/dev/null; echo "0 2 */15 * * ${_MAINT_DEST} >> /var/log/cycentra/docker-maintenance.log 2>&1") | crontab -
+    mkdir -p /var/log/cyassure
+    (crontab -l 2>/dev/null; echo "0 2 */15 * * ${_MAINT_DEST} >> /var/log/cyassure/docker-maintenance.log 2>&1") | crontab -
     success "Cron scheduled: docker-maintenance.sh runs every 15 days at 02:00"
 fi
 
@@ -248,7 +248,7 @@ step_header "REGISTRY AUTHENTICATION"
 
 GHCR_PAT="${GHCR_PAT:-${GH_TOKEN:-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}}"
 if [[ -n "$GHCR_PAT" ]]; then
-    echo "$GHCR_PAT" | docker login ghcr.io -u "${GH_USER:-cycentra}" --password-stdin \
+    echo "$GHCR_PAT" | docker login ghcr.io -u "${GH_USER:-cyassure}" --password-stdin \
         && success "Logged in to GHCR" \
         || warn "GHCR login failed — will attempt pull without auth"
 else

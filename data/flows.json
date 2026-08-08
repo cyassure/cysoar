@@ -2,9 +2,9 @@
   {
     "id": "tab-starter",
     "type": "tab",
-    "label": "CyCentra Flows",
+    "label": "CyAssure Flows",
     "disabled": false,
-    "info": "CyCentra starter flows."
+    "info": "CyAssure starter flows."
   },
   {
     "id": "http-in-hello",
@@ -22,7 +22,7 @@
     "type": "function",
     "z": "tab-starter",
     "name": "Build response",
-    "func": "msg.payload = {\n  message: 'Hello from CyCentra!',\n  timestamp: new Date().toISOString()\n};\nreturn msg;",
+    "func": "msg.payload = {\n  message: 'Hello from CyAssure!',\n  timestamp: new Date().toISOString()\n};\nreturn msg;",
     "outputs": 1,
     "x": 360,
     "y": 120,

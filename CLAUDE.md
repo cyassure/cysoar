@@ -2,11 +2,11 @@
 
 ## What This Repo Is
 
-CySOAR is the **Security Orchestration, Automation & Response** component of the CyCentra product suite. It is a fully white-labeled, Dockerized distribution of **Node-RED** (`nodered/node-red:4.0.9`) branded as "CyCentra". It provides a visual flow-based automation engine for SOAR use cases, served at port 1880.
+CySOAR is the **Security Orchestration, Automation & Response** component of the CyAssure product suite. It is a fully white-labeled, Dockerized distribution of **Node-RED** (`nodered/node-red:4.0.9`) branded as "CyAssure". It provides a visual flow-based automation engine for SOAR use cases, served at port 1880.
 
 In production it sits behind **nginx + oauth2-proxy (cy-proxy)** — authentication is enforced at the proxy layer; Node-RED itself runs with no `adminAuth`. The Docker image is published to `ghcr.io/cyassure/cysoar` via GitHub Actions.
 
-**Role in the broader suite:** CySOAR is one of several CyCentra tools (alongside CyMind, CyCentra, CyAdmin). It is accessed through the CyCentra360 portal at `cysoc.<domain>`.
+**Role in the broader suite:** CySOAR is one of several CyAssure tools (alongside CyMind, Cy360, CyAdmin). It is accessed through the CyAssure360 portal at `cysoc.<domain>`.
 
 ---
 
@@ -33,7 +33,7 @@ CySOAR/
 │   └── ISSUE_TEMPLATE/              # GitHub issue templates (bug, feature)
 ├── custom-theme/
 │   ├── custom.css                   # Full Node-RED white-label via CSS variables
-│   ├── inject.js                    # Injects "← CyCentra360 Home" link into sidebar
+│   ├── inject.js                    # Injects "← CyAssure360 Home" link into sidebar
 │   ├── logo.png                     # Header logo (150×40 px)
 │   ├── logo-login.png               # Login page logo (200×200 px)
 │   └── favicon.png                  # Browser tab icon (32×32 px)
@@ -63,10 +63,10 @@ CySOAR/
 |------|---------|
 | `docker/Dockerfile` | Image build: installs npm packages, runs `patch.sh`, bakes in `data/` and `custom-theme/` |
 | `data/settings.js` | Node-RED config — sets `uiPort: 1880`, `httpAdminRoot: '/cysoar'`, static asset path, editor theme, context storage |
-| `data/flows.json` | Starter flows loaded at startup — one "CyCentra Flows" tab with a `/api/hello` endpoint and a 60-second heartbeat |
-| `docker/patch.sh` | Build-time script: replaces Node-RED logos/favicon with CyCentra assets; replaces "Node-RED" text with "CyCentra" in all HTML/mustache templates |
+| `data/flows.json` | Starter flows loaded at startup — one "CyAssure Flows" tab with a `/api/hello` endpoint and a 60-second heartbeat |
+| `docker/patch.sh` | Build-time script: replaces Node-RED logos/favicon with CyAssure assets; replaces "Node-RED" text with "CyAssure" in all HTML/mustache templates |
 | `custom-theme/custom.css` | CSS variable-based white-label (dark theme: `#1a1a2e` bg, `#2563eb` primary blue) |
-| `custom-theme/inject.js` | Polls for `RED.menu` readiness, then injects a home-link `<div>` into the Node-RED sidebar pointing to `https://cy360.cycentra.com` |
+| `custom-theme/inject.js` | Polls for `RED.menu` readiness, then injects a home-link `<div>` into the Node-RED sidebar pointing to `https://cy360.cycentra.com` (domain not yet updated post-rebrand — flagged, see inject.js's own comment) |
 | `cysoar-setup.sh` | Full production lifecycle: installs Docker (Ubuntu/Debian), copies assets to `/opt/cysoar`, authenticates to GHCR, pulls image, starts container, health-checks port 1880 |
 | `.github/workflows/publish.yml` | Triggers on `v*.*` or `v*.*.*` tags; builds multi-arch image; pushes versioned tag + `latest` to GHCR |
 | `git-push.sh` | Local release tool: fetches latest GitHub tag, bumps version (patch/minor/major), writes RELEASE_NOTES.md, commits, tags, pushes, creates GitHub Release with installer assets attached |
@@ -125,7 +125,7 @@ sudo bash docker-maintenance.sh
 - **No adminAuth in Node-RED.** Authentication is entirely handled upstream by nginx + oauth2-proxy. Do not add `adminAuth` to `settings.js` — it would conflict with the proxy gate.
 - **White-labeling is two-layer:** (1) `patch.sh` replaces binary assets and rewrites HTML/mustache at build time; (2) `custom.css` overrides all runtime styles via CSS variables. The `@node-red-contrib-themes/theme-collection` package is installed but the `theme` key is intentionally omitted from `settings.js` to avoid conflicts.
 - **`httpAdminRoot: '/cysoar'`** — the Node-RED editor is served at `/cysoar`, not `/`. The root `/` serves `custom-theme/` as static files. Nginx must proxy accordingly.
-- **`SESSION_SECRET` env var** — `credentialSecret` in `settings.js` reads from `process.env.SESSION_SECRET`. In production this must be set; the fallback `'cycentra-secret-change-me'` is for local dev only.
+- **`SESSION_SECRET` env var** — `credentialSecret` in `settings.js` reads from `process.env.SESSION_SECRET`. In production this must be set; the fallback `'cyassure-secret-change-me'` is for local dev only.
 - **Image versioning:** Tags use semantic versioning (`v1.0.20`). The `latest` tag always tracks the newest release. Both are pushed by the CI workflow simultaneously.
 - **`flows_cred.json` is `{}`** — no encrypted credentials in the starter image. Real credentials are set inside the running container via the Node-RED UI and stored in the container's `/data` volume.
 - **Context storage:** Two-tier — `memory` (default, fast) and `localfilesystem` (persistent). Reference the persistent store explicitly in flows when you need data to survive restarts.
@@ -139,7 +139,7 @@ sudo bash docker-maintenance.sh
 - **`cysoar-setup.sh` self-updates** — on `--update`/`--upgrade` it downloads the latest `cysoar-setup.sh` from GitHub Releases and re-execs itself. A hardcoded fallback GHCR PAT is embedded in the script (line ~110); rotate this if it leaks.
 - **`patch.sh` paths are version-dependent** — it uses `find` at build time to locate editor assets rather than hardcoding paths, specifically to handle Node-RED version upgrades. If a Node-RED base image upgrade breaks the patch, check that `find ... -name "editor-client"` still resolves correctly.
 - **`docker-compose.yml` is for local dev only** — production uses `/opt/cysoar/docker-compose.yml` deployed by the setup script. The local compose file uses `build:` context; production pulls the pre-built GHCR image.
-- **SSO logout URL** — CySOAR has no native logout. The sign-out endpoint is `https://cysoc.<domain>/oauth2/sign_out` (oauth2-proxy). The CyCentra360 portal handles this link.
+- **SSO logout URL** — CySOAR has no native logout. The sign-out endpoint is `https://cysoc.<domain>/oauth2/sign_out` (oauth2-proxy). The CyAssure360 portal handles this link.
 - **Port 1880 is the only exposed port.** WebSocket upgrades are required for the Node-RED editor — nginx must pass `Upgrade` and `Connection: upgrade` headers.
 - **Multi-arch builds only happen in CI.** Local `docker compose build` produces your host arch only. For production arm64 hosts, always use the GHCR image rather than a local build.
 - **`flows_cred.json` must exist** — even as `{}`. If it is missing, Node-RED will error on startup because `settings.js` points `flowFile` at `/data/flows.json` and expects the credential file alongside it.

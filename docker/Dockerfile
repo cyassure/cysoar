@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# CySOAR — CyCentra Custom Node-RED
+# CySOAR — CyAssure Custom Node-RED
 # ghcr.io/cyassure/cysoar
 # ─────────────────────────────────────────────────────────────────────────────
 FROM nodered/node-red:4.0.9
@@ -9,8 +9,8 @@ ARG BUILD_VERSION
 ARG BUILD_REF
 
 LABEL org.opencontainers.image.title="CySOAR"
-LABEL org.opencontainers.image.description="CyCentra custom Node-RED SOAR platform"
-LABEL org.opencontainers.image.vendor="CyCentra"
+LABEL org.opencontainers.image.description="CyAssure custom Node-RED SOAR platform"
+LABEL org.opencontainers.image.vendor="CyAssure"
 LABEL org.opencontainers.image.version="${BUILD_VERSION}"
 LABEL org.opencontainers.image.created="${BUILD_DATE}"
 LABEL org.opencontainers.image.revision="${BUILD_REF}"

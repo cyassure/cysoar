@@ -1,5 +1,5 @@
 /*
- * CyCentra — Node-RED full whitelabel via CSS
+ * CyAssure — Node-RED full whitelabel via CSS
  * No theme package dependency — pure CSS overrides
  */
 
@@ -92,11 +92,11 @@ body, #red-ui-editor {
   background-color: var(--brand-accent) !important;
 }
 
-/* ── CyCentra360 Home Link in sidebar ──────────────────────────────────────── */
-#cycentra-home-link {
+/* ── CyAssure360 Home Link in sidebar ──────────────────────────────────────── */
+#cyassure-home-link {
   border-bottom: 1px solid var(--brand-border);
 }
-#cycentra-home-anchor {
+#cyassure-home-anchor {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -108,10 +108,10 @@ body, #red-ui-editor {
   font-weight: 500;
   transition: background-color 0.15s;
 }
-#cycentra-home-anchor:hover {
+#cyassure-home-anchor:hover {
   background-color: var(--brand-primary) !important;
 }
-.cycentra-home-icon {
+.cyassure-home-icon {
   font-size: 15px;
 }
 

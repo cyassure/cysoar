@@ -4,7 +4,7 @@
 
 set -e
 
-echo "=== Starting CyCentra patch ==="
+echo "=== Starting CyAssure patch ==="
 
 # ── Find Node-RED editor paths ─────────────────────────────────────────────────
 EDITOR_ROOT=$(find /usr/src/node-red/node_modules -name "editor-client" -type d 2>/dev/null | head -1)
@@ -53,11 +53,11 @@ if [ -n "$FAVICON" ]; then
   cp /patches/favicon.png "$FAVICON"
 fi
 
-# ── 4. Patch all HTML/mustache templates — replace Node-RED text with CyCentra ─
+# ── 4. Patch all HTML/mustache templates — replace Node-RED text with CyAssure ─
 find /usr/src/node-red/node_modules/@node-red -name "*.html" -o -name "*.mustache" 2>/dev/null | \
   xargs grep -l "Node-RED" 2>/dev/null | while read f; do
     echo "Patching text in: $f"
-    sed -i 's/Node-RED/CyCentra/g' "$f"
+    sed -i 's/Node-RED/CyAssure/g' "$f"
   done
 
 # ── 5. List all images so we can see what's there ─────────────────────────────

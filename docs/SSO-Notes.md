@@ -26,7 +26,7 @@ is enforced entirely at the nginx layer.
 
 ---
 
-## Required nginx Block (cycentra-modules)
+## Required nginx Block (cycentra-modules — cross-repo literal, see note below)
 
 ```nginx
 server {
@@ -78,7 +78,7 @@ CySOAR has no native logout. The oauth2-proxy sign-out endpoint is used:
 https://cysoc.DOMAIN/oauth2/sign_out
 ```
 
-The CyCentra 360 portal links to this URL from the "Logout" button when the user
+The CyAssure 360 portal links to this URL from the "Logout" button when the user
 is viewing the SOAR module. Visiting the URL clears the oauth2-proxy session cookie
 and redirects to the login page.
 
@@ -99,6 +99,15 @@ and redirects to the login page.
 
 - CySOAR SSO: **working out of the box** ✅
 - No code changes required to this repository
-- All SSO infrastructure is managed by `cycentra-setup.sh` in the cycentra360 repo
+- All SSO infrastructure is managed by `cycentra-setup.sh` in the Cy360 repo
 - For full SSO architecture and CyIRIS/Wazuh fix history, see
-  `cycentra360/docs/SSO-Troubleshooting.md`
+  `Cy360/docs/SSO-Troubleshooting.md`
+
+**Cross-repo note (not renamed here — verify against the Cy360 rebrand instead):**
+the nginx site name `cycentra-modules`, the systemd service `cycentra-proxy`
+(see Troubleshooting table below), and the script name `cycentra-setup.sh` are
+literal artifact names that live in the **Cy360** repo, not this one. Renaming
+them here without confirming Cy360 actually renamed the underlying
+file/service would make this doc describe artifacts that don't exist. Check
+Cy360's rebrand output for the real post-rebrand names before updating these
+references.

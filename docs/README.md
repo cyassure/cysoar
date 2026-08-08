@@ -1,6 +1,6 @@
 # CySOAR - Date April 13, 2026
 
-CyCentra custom Node-RED SOAR platform.
+CyAssure custom Node-RED SOAR platform.
 
 **Registry:** `ghcr.io/cyassure/cysoar`
 
@@ -40,7 +40,7 @@ CySOAR/
 │   └── flows_cred.json
 ├── custom-theme/
 │   ├── custom.css       ← brand colors + layout
-│   ├── inject.js        ← CyCentra360 sidebar link
+│   ├── inject.js        ← CyAssure360 sidebar link
 │   ├── logo.png         ← header logo        (150×40px)
 │   ├── logo-login.png   ← login page logo    (200×200px)
 │   └── favicon.png      ← browser tab icon   (32×32px square)
