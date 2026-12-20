@@ -47,11 +47,17 @@ RUN chown -R node-red:node-red /data
 COPY docker/cy360/cy360-flows.json /usr/src/cysoar/cy360-flows.json
 COPY docker/cy360/merge-flows.js   /usr/src/cysoar/merge-flows.js
 COPY docker/cy360/entrypoint.sh    /usr/src/cysoar/entrypoint.sh
-RUN chmod 755 /usr/src/cysoar/entrypoint.sh /usr/src/cysoar/merge-flows.js
+# Signature check on the Cy360 paths (CY360_WEBHOOK_SECRET from the Cy360
+# install), loaded through an image-owned settings file that wraps the
+# user's own /data/settings.js.
+COPY docker/cy360/cy360-verify.js  /usr/src/cysoar/cy360-verify.js
+COPY docker/cy360/settings.js      /usr/src/cysoar/settings.js
+RUN chmod 755 /usr/src/cysoar/entrypoint.sh /usr/src/cysoar/merge-flows.js \
+    && chmod 644 /usr/src/cysoar/cy360-verify.js /usr/src/cysoar/settings.js
 
 USER node-red
 
 EXPOSE 1880
 
 ENTRYPOINT ["/usr/src/cysoar/entrypoint.sh"]
-CMD ["node-red", "--userDir", "/data", "--settings", "/data/settings.js"]
+CMD ["node-red", "--userDir", "/data", "--settings", "/usr/src/cysoar/settings.js"]
