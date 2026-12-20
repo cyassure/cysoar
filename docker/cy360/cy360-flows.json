@@ -1,0 +1,98 @@
+[
+  {
+    "id": "tab-cy360",
+    "type": "tab",
+    "label": "Cy360 events",
+    "disabled": false,
+    "info": "Managed by CyAssure: receives what CyAssure 360 sends to CySOAR (Marketplace → SOAR → Webhook → Internal).\n\nEndpoints (only reachable on the Cy360 app network, not through the portal):\n- POST /webhook/cy360            incidents, response plans, test events\n- POST /webhook/cy360/:playbook  a named playbook trigger\n- POST /webhook/incident         older Cy360 versions\n\nEach request is answered at once with an empty action list. The event (msg.payload, msg.cy360 = {event, delivery, playbook, signature}) leaves through the link node \"cy360 events\": add a link-in node on your own tab, pick \"cy360 events\", and build the playbook there. Nodes on this tab are restored on every CySOAR start, so put your own work on another tab."
+  },
+  {
+    "id": "cy360-http-in-root",
+    "type": "http in",
+    "z": "tab-cy360",
+    "name": "POST /webhook/cy360",
+    "url": "/webhook/cy360",
+    "method": "post",
+    "upload": false,
+    "x": 170,
+    "y": 100,
+    "wires": [["cy360-fn-accept"]]
+  },
+  {
+    "id": "cy360-http-in-playbook",
+    "type": "http in",
+    "z": "tab-cy360",
+    "name": "POST /webhook/cy360/:playbook",
+    "url": "/webhook/cy360/:playbook",
+    "method": "post",
+    "upload": false,
+    "x": 200,
+    "y": 160,
+    "wires": [["cy360-fn-accept"]]
+  },
+  {
+    "id": "cy360-http-in-legacy",
+    "type": "http in",
+    "z": "tab-cy360",
+    "name": "POST /webhook/incident",
+    "url": "/webhook/incident",
+    "method": "post",
+    "upload": false,
+    "x": 170,
+    "y": 220,
+    "wires": [["cy360-fn-accept"]]
+  },
+  {
+    "id": "cy360-fn-accept",
+    "type": "function",
+    "z": "tab-cy360",
+    "name": "Accept Cy360 event",
+    "func": "const h = (msg.req && msg.req.headers) || {};\nconst body = (msg.payload && typeof msg.payload === 'object') ? msg.payload : {};\nconst cy360 = {\n  event: String(h['x-cy360-event'] || body.event || 'incident'),\n  delivery: String(h['x-cy360-delivery'] || ''),\n  playbook: String((msg.req && msg.req.params && msg.req.params.playbook) || body.flow_name || ''),\n  signature: String(h['x-cy360-signature'] || '')\n};\nconst event = { payload: body, cy360: cy360, topic: cy360.event };\n// Answer Cy360 at once: an empty list = no actions taken here.\nmsg.statusCode = 200;\nmsg.headers = { 'content-type': 'application/json' };\nmsg.payload = [];\nnode.status({ fill: 'green', shape: 'dot', text: cy360.event + (cy360.playbook ? ' / ' + cy360.playbook : '') + ' ' + new Date().toISOString().slice(11, 19) });\nreturn [msg, event];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 450,
+    "y": 160,
+    "wires": [["cy360-http-response"], ["cy360-link-out", "cy360-debug"]]
+  },
+  {
+    "id": "cy360-http-response",
+    "type": "http response",
+    "z": "tab-cy360",
+    "name": "200",
+    "statusCode": "",
+    "headers": {},
+    "x": 650,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "cy360-link-out",
+    "type": "link out",
+    "z": "tab-cy360",
+    "name": "cy360 events",
+    "mode": "link",
+    "links": [],
+    "x": 655,
+    "y": 180,
+    "wires": []
+  },
+  {
+    "id": "cy360-debug",
+    "type": "debug",
+    "z": "tab-cy360",
+    "name": "Cy360 event",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "x": 660,
+    "y": 240,
+    "wires": []
+  }
+]

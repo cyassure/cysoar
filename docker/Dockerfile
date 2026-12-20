@@ -43,8 +43,15 @@ COPY custom-theme/        /data/custom-theme/
 
 RUN chown -R node-red:node-red /data
 
+# ── Cy360 webhook receiver (merged into /data/flows.json on every start) ─────
+COPY docker/cy360/cy360-flows.json /usr/src/cysoar/cy360-flows.json
+COPY docker/cy360/merge-flows.js   /usr/src/cysoar/merge-flows.js
+COPY docker/cy360/entrypoint.sh    /usr/src/cysoar/entrypoint.sh
+RUN chmod 755 /usr/src/cysoar/entrypoint.sh /usr/src/cysoar/merge-flows.js
+
 USER node-red
 
 EXPOSE 1880
 
+ENTRYPOINT ["/usr/src/cysoar/entrypoint.sh"]
 CMD ["node-red", "--userDir", "/data", "--settings", "/data/settings.js"]
