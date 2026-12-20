@@ -1,3 +1,11 @@
+## v1.0.29 -- 2026-12-20
+
+### Fixes
+
+  - CySOAR now receives what CyAssure 360 sends it (incidents, response plans, playbook triggers, the webhook test) at POST /webhook/cy360. Before, every event got HTTP 404. The managed "Cy360 events" tab is restored on every start, also on existing installs.
+
+---
+
 ## v1.0.28 -- 2026-08-08
 
 ### Improvements
