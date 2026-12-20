@@ -1,3 +1,12 @@
+## v1.0.30 -- 2026-12-20
+
+### Security
+
+  - CySOAR now checks that each event really comes from this server's CyAssure 360 (the X-Cy360-Signature header, with the key the Cy360 install gives CySOAR). Unsigned, wrongly signed or older than 5 minutes: refused with HTTP 401, so nothing else on the network can start your playbooks. Flows can read msg.cy360.verified.
+  - Existing installs: in CyAssure 360, click Update on CySOAR (Marketplace → SOAR). Your own flows and settings are kept.
+
+---
+
 ## v1.0.29 -- 2026-12-20
 
 ### Fixes
