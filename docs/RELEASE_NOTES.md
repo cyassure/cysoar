@@ -1,3 +1,12 @@
+## v1.0.31 -- 2026-12-22
+
+### Improvements
+
+  - CySOAR can now keep its data in a folder on the server instead of a Docker volume, so CyAssure 360's backups include your flows. An empty folder gets CySOAR's default settings on first start; anything already there is kept.
+  - Works with CyAssure 360's Update button (Marketplace → SOAR). Existing Docker-volume installs keep working unchanged.
+
+---
+
 ## v1.0.30 -- 2026-12-20
 
 ### Security
