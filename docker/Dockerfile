@@ -43,6 +43,15 @@ COPY custom-theme/        /data/custom-theme/
 
 RUN chown -R node-red:node-red /data
 
+# Same defaults kept outside /data: a named volume is filled from the image's
+# /data on first use, but Cy360 now mounts a host folder there
+# (/opt/cyassure/modules/cysoar/data, so its backups include your flows), which
+# starts empty. entrypoint.sh copies whatever is missing from here.
+RUN mkdir -p /usr/src/cysoar/defaults \
+    && cp -a /data/settings.js /data/flows.json /data/flows_cred.json /data/custom-theme \
+             /usr/src/cysoar/defaults/ \
+    && chmod -R a+rX /usr/src/cysoar/defaults
+
 # ── Cy360 webhook receiver (merged into /data/flows.json on every start) ─────
 COPY docker/cy360/cy360-flows.json /usr/src/cysoar/cy360-flows.json
 COPY docker/cy360/merge-flows.js   /usr/src/cysoar/merge-flows.js
